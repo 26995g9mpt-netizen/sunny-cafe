@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>制作ポートフォリオ</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+header {
+  padding: 75px 20px;
+  background: #14213d;
+  color: white;
+  text-align: center;
+}
+
+header h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin: 0;
+}
+
+header p {
+  color: #dbeafe;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.works {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+
+.work {
+  background: white;
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  overflow-wrap: anywhere;
+}
+
+.category {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.work h2 {
+  font-size: 21px;
+  margin: 10px 0;
+}
+
+.type {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.description {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.work a {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>制作ポートフォリオ</h1>
+  <p>AIを活用した制作・業務効率化</p>
+</header>
+
+<main>
+
+  <h2>制作作品一覧</h2>
+  <p>掲載作品数：1件</p>
+
+  <div class="works">
+    
+<article class="work">
+  <div class="category">
+    Webサイト制作
+  </div>
+  <h2>カフェのホームページ制作</h2>
+  <span class="type">
+    自主制作サンプル
+  </span>
+  <p class="description">
+    架空のカフェ「Sunny Cafe」のホームページを制作した自主制作サンプルです。ベージュとブラウンを基調とした落ち着いたデザインを採用しています。
+
+【作品概要】
+店舗紹介、メニュー、営業時間、アクセス情報を掲載したカフェのホームページです。
+
+【制作目的】
+Webサイト制作のスキル向上およびデザイン・実装の検証を目的とした自主制作です。
+
+【使用技術】
+HTML、CSS、JavaScript
+
+【実装・制作内容】
+・スマートフォン対応（レスポンシブデザイン）
+・ハンバーガーメニューの実装
+・ページ内リンクの実装
+・Chromeでの表示およびメニュー操作の確認
+※AIを活用して制作いたしました。
+
+【工夫した点】
+カフェの雰囲気に合わせたベージュとブラウンを基調とした配色にし、スマートフォンでも快適に閲覧・操作できるようハンバーガーメニューを取り入れました。
+
+【対応可能な関連業務】
+ホームページ制作、HTML・CSS・JavaScriptを用いたコーディング、スマートフォン対応（レスポンシブ対応）の実装など。
+※成果や売上を保証するものではございません。
+  </p>
+  <a href="https://drive.google.com/file/d/1tZ7o9Lc3Ba926cOKQBcZKU_O5q4undg_/view?usp=drivesdk"
+     target="_blank"
+     rel="noopener noreferrer">
+     作品を見る
+  </a>
+</article>
+  </div>
+
+</main>
+
+<footer>
+  自主制作サンプルおよび公開許可済み作品
+</footer>
+
+</body>
+</html>
