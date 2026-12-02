@@ -1,164 +1,695 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-<title>制作ポートフォリオ</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny Cafe（サニーカフェ）- 架空の店舗のサンプルサイト</title>
+    <style>
+        :root {
+            --primary-color: #5c4033;
+            --secondary-color: #d7ccc8;
+            --accent-color: #a1887f;
+            --bg-color: #fdfbf7;
+            --text-color: #3e2723;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
 
-<style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-* { box-sizing: border-box; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
 
-body {
-  margin: 0;
-  background: #f4f6fa;
-  color: #1f2937;
-  font-family: Arial, sans-serif;
-  line-height: 1.8;
-}
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
 
-header {
-  padding: 75px 20px;
-  background: #14213d;
-  color: white;
-  text-align: center;
-}
+        body.no-scroll {
+            overflow: hidden;
+        }
 
-header h1 {
-  font-size: clamp(28px, 5vw, 48px);
-  margin: 0;
-}
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-header p {
-  color: #dbeafe;
-}
+        ul {
+            list-style: none;
+        }
 
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 40px 20px;
-}
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
 
-.works {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 24px;
-}
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
-.work {
-  background: white;
-  padding: 26px;
-  border-radius: 14px;
-  border: 1px solid #e5e7eb;
-  overflow-wrap: anywhere;
-}
+        /* 仮想店舗バナー */
+        .fictional-banner {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            font-size: 0.8rem;
+            padding: 6px;
+            letter-spacing: 0.05em;
+        }
 
-.category {
-  color: #2563eb;
-  font-size: 13px;
-  font-weight: bold;
-}
+        /* ヘッダー */
+        header {
+            position: fixed;
+            top: 26px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(253, 251, 247, 0.95);
+            box-shadow: 0 2px 10px rgba(92, 64, 51, 0.05);
+            z-index: 1000;
+            transition: var(--transition);
+        }
 
-.work h2 {
-  font-size: 21px;
-  margin: 10px 0;
-}
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-.type {
-  background: #eff6ff;
-  color: #1d4ed8;
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-}
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 0.05em;
+        }
 
-.description {
-  white-space: pre-wrap;
-  font-size: 14px;
-}
+        .nav-list {
+            display: flex;
+            gap: 30px;
+        }
 
-.work a {
-  display: inline-block;
-  background: #2563eb;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-}
+        .nav-list a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
 
-footer {
-  padding: 25px;
-  text-align: center;
-  color: #64748b;
-  font-size: 13px;
-}
+        .nav-list a:hover {
+            color: var(--accent-color);
+        }
 
-</style>
+        /* ハンバーガーメニュー */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1010;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        /* メインビジュアル */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600"><rect fill="%23d7ccc8" width="1000" height="600"/><text fill="%235c4033" font-family="sans-serif" font-size="40" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">Sunny Cafe Image</text></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 61px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 0.05em;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* セクション共通 */
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            letter-spacing: 0.05em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* 店舗紹介 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .about-img {
+            background-color: var(--secondary-color);
+            height: 350px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* おすすめメニュー */
+        .recommend-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .recommend-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(92, 64, 51, 0.05);
+            transition: var(--transition);
+        }
+
+        .recommend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(92, 64, 51, 0.1);
+        }
+
+        .recommend-img {
+            height: 200px;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .recommend-info {
+            padding: 20px;
+        }
+
+        .recommend-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .recommend-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* メニューと価格の一覧 */
+        .menu-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(92, 64, 51, 0.05);
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .menu-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .menu-category h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-name {
+            font-weight: 500;
+        }
+
+        .menu-item-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted var(--secondary-color);
+            margin: 0 10px;
+        }
+
+        .menu-item-price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* アクセス・営業時間 */
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .access-info h3, .hours-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .access-info dl, .hours-info dl {
+            margin-bottom: 20px;
+        }
+
+        .access-info dt, .hours-info dt {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 10px;
+        }
+
+        .access-info dd, .hours-info dd {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-notice {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+        }
+
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-list {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--bg-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-list.active {
+                right: 0;
+            }
+
+            .nav-list a {
+                font-size: 1.2rem;
+            }
+
+            /* ハンバーガー変形 */
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-grid,
+            .recommend-grid,
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img {
+                height: 250px;
+            }
+
+            .menu-container {
+                padding: 20px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-  <h1>制作ポートフォリオ</h1>
-  <p>AIを活用した制作・業務効率化</p>
-</header>
+    <!-- 架空店舗の明記バナー -->
+    <div class="fictional-banner">
+        ※当サイトは架空の店舗「Sunny Cafe」を題材としたサンプル（試作品）です。実在の人物・団体とは関係ありません。
+    </div>
 
-<main>
+    <!-- ヘッダー -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">Sunny Cafe</a>
+            <button class="hamburger" id="js-hamburger" aria-label="メニューを開く">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="nav-list" id="js-nav">
+                    <li><a href="#about">店舗紹介</a></li>
+                    <li><a href="#recommend">おすすめ</a></li>
+                    <li><a href="#menu">メニュー</a></li>
+                    <li><a href="#access">アクセス・営業時間</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-  <h2>制作作品一覧</h2>
-  <p>掲載作品数：1件</p>
+    <!-- メインビジュアル -->
+    <section class="hero active" style="padding:0;">
+        <div class="hero-content">
+            <h1>心地よい光と、<br>温かなコーヒーを。</h1>
+            <p>日常の喧騒を忘れる、穏やかなひとときをあなたに。</p>
+            <a href="#about" class="btn">詳しく見る</a>
+        </div>
+    </section>
 
-  <div class="works">
-    
-<article class="work">
-  <div class="category">
-    Webサイト制作
-  </div>
-  <h2>カフェのホームページ制作</h2>
-  <span class="type">
-    自主制作サンプル
-  </span>
-  <p class="description">
-    架空のカフェ「Sunny Cafe」のホームページを制作した自主制作サンプルです。ベージュとブラウンを基調とした落ち着いたデザインを採用しています。
+    <!-- 店舗紹介 -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">店舗紹介</h2>
+            <p class="section-subtitle">About Us</p>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>木漏れ日が差し込む、<br>落ち着いた空間</h3>
+                    <p>Sunny Cafeは、ベージュとブラウンを基調とした温かみのある店内で、こだわりの自家焙煎コーヒーと手作りスイーツをお楽しみいただけるカフェです。</p>
+                    <p>お一人さまで静かに読書を楽しまれたり、ご友人との穏やかな会話の場として、ゆったりとした時間をお過ごしいただけます。</p>
+                </div>
+                <div class="about-img">
+                    店内イメージ（仮）
+                </div>
+            </div>
+        </div>
+    </section>
 
-【作品概要】
-店舗紹介、メニュー、営業時間、アクセス情報を掲載したカフェのホームページです。
+    <!-- おすすめメニュー -->
+    <section id="recommend">
+        <div class="container">
+            <h2 class="section-title">おすすめメニュー</h2>
+            <p class="section-subtitle">Recommended Menu</p>
+            <div class="recommend-grid">
+                <div class="recommend-card">
+                    <div class="recommend-img">商品画像</div>
+                    <div class="recommend-info">
+                        <h3>サニーブレンドコーヒー</h3>
+                        <p>厳選された豆を丁寧に自家焙煎。芳醇な香りとまろやかなコクが特徴の当店自慢の一杯です。</p>
+                        <p class="price">¥550 (税込)</p>
+                    </div>
+                </div>
+                <div class="recommend-card">
+                    <div class="recommend-img">商品画像</div>
+                    <div class="recommend-info">
+                        <h3>自家製濃厚チーズケーキ</h3>
+                        <p>北海道産クリームチーズをふんだんに使用し、低温でじっくり焼き上げたなめらかな口当たり。</p>
+                        <p class="price">¥480 (税込)</p>
+                    </div>
+                </div>
+                <div class="recommend-card">
+                    <div class="recommend-img">商品画像</div>
+                    <div class="recommend-info">
+                        <h3>季節のフルーツタルト</h3>
+                        <p>旬のフレッシュな果物をたっぷりと乗せた、見た目も華やかなサクサク食感のタルトです。</p>
+                        <p class="price">¥600 (税込)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-【制作目的】
-Webサイト制作のスキル向上およびデザイン・実装の検証を目的とした自主制作です。
+    <!-- メニューと価格の一覧 -->
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title">メニューと価格</h2>
+            <p class="section-subtitle">Menu & Price</p>
+            <div class="menu-container">
+                <div class="menu-category">
+                    <h3>Coffee & Drink</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">サニーブレンドコーヒー</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">¥550</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">カフェラテ</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">¥600</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">アールグレイティー</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">¥500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">自家製レモネード</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">¥580</span>
+                    </div>
+                </div>
 
-【使用技術】
-HTML、CSS、JavaScript
+                <div class="menu-category">
+                    <h3>Food & Sweets</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">自家製濃厚チーズケーキ</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">¥480</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">季節のフルーツタルト</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">¥600</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">クロックムッシュ</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">¥750</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-【実装・制作内容】
-・スマートフォン対応（レスポンシブデザイン）
-・ハンバーガーメニューの実装
-・ページ内リンクの実装
-・Chromeでの表示およびメニュー操作の確認
-※AIを活用して制作いたしました。
+    <!-- アクセス・営業時間 -->
+    <section id="access">
+        <div class="container">
+            <h2 class="section-title">アクセス・営業時間</h2>
+            <p class="section-subtitle">Access & Hours</p>
+            <div class="access-grid">
+                <div class="hours-info">
+                    <h3>営業時間</h3>
+                    <dl>
+                        <dt>営業時間</dt>
+                        <dd>10:00 ～ 20:00 (L.O. 19:30)</dd>
+                        <dt>定休日</dt>
+                        <dd>毎週火曜日（※祝日の場合は営業、翌平日休）</dd>
+                        <dt>座席数</dt>
+                        <dd>全28席（完全禁煙・テラス席一部あり）</dd>
+                    </dl>
+                </div>
+                <div class="access-info">
+                    <h3>アクセス</h3>
+                    <dl>
+                        <dt>所在地</dt>
+                        <dd>〒000-0000 架空県架空市珈琲町 1-2-3</dd>
+                        <dt>最寄り駅</dt>
+                        <dd>架空線「サンプル駅」より徒歩約5分</dd>
+                    </dl>
+                    <div class="map-placeholder">
+                        Google Map（仮）
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-【工夫した点】
-カフェの雰囲気に合わせたベージュとブラウンを基調とした配色にし、スマートフォンでも快適に閲覧・操作できるようハンバーガーメニューを取り入れました。
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Sunny Cafe</div>
+            <p class="footer-notice">※当サイトは架空の店舗を対象としたWebデザイン・フロントエンドの試作品です。</p>
+            <p class="copyright">&copy; 202X Sunny Cafe Sample. All Rights Reserved.</p>
+        </div>
+    </footer>
 
-【対応可能な関連業務】
-ホームページ制作、HTML・CSS・JavaScriptを用いたコーディング、スマートフォン対応（レスポンシブ対応）の実装など。
-※成果や売上を保証するものではございません。
-  </p>
-  <a href="https://drive.google.com/file/d/1tZ7o9Lc3Ba926cOKQBcZKU_O5q4undg_/view?usp=drivesdk"
-     target="_blank"
-     rel="noopener noreferrer">
-     作品を見る
-  </a>
-</article>
-  </div>
+    <!-- JavaScript -->
+    <script>
+        // ハンバーガーメニューの開閉
+        const hamburger = document.getElementById('js-hamburger');
+        const nav = document.getElementById('js-nav');
+        const navLinks = document.querySelectorAll('.nav-list a');
+        const body = document.body;
 
-</main>
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('active');
+            body.classList.toggle('no-scroll');
+        });
 
-<footer>
-  自主制作サンプルおよび公開許可済み作品
-</footer>
+        // メニューリンクをクリックしたらメニューを閉じる
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                nav.classList.remove('active');
+                body.classList.remove('no-scroll');
+            });
+        });
 
+        // スクロール時のフェードインアニメーション
+        const sections = document.querySelectorAll('section');
+
+        const fadeInOnScroll = () => {
+            const triggerBottom = window.innerHeight * 0.85;
+
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+
+                if (sectionTop < triggerBottom) {
+                    section.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', fadeInOnScroll);
+        window.addEventListener('load', fadeInOnScroll);
+    </script>
 </body>
 </html>
